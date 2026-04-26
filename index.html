@@ -2,20 +2,55 @@
 <html>
 <head>
     <title>Birthday Surprise</title>
+
+    <!-- MOBILE FIX -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <style>
-        body { background-color: #3d85c6; font-family: 'Arial', sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; color: white; overflow: hidden; }
+        body {
+            background-color: #3d85c6;
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            color: white;
+            overflow: hidden;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            height: 100vh;
+            width: 100vw;
+        }
         
         .phone-screen { 
-            width: 350px; height: 620px; border-radius: 30px; border: 8px solid #222; 
-            position: relative; text-align: center; padding: 20px; box-sizing: border-box; 
-            overflow-y: auto; background-size: cover; background-position: center;
-            transition: background-image 0.4s ease-in-out; background-color: #5da9e9;
+            width: 100vw;
+            height: 100vh;
+            max-width: 420px;
+
+            border-radius: 0;
+            border: none;
+
+            position: relative;
+            text-align: center;
+            padding: 20px;
+            box-sizing: border-box;
+
+            overflow-y: auto;
+            background-size: cover;
+            background-position: center;
+            transition: background-image 0.4s ease-in-out;
+            background-color: #5da9e9;
         }
 
         .hidden { display: none; }
-        video { width: 100%; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.3); margin-top: 50px; }
+
+        video {
+            width: 100%;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            margin-top: 50px;
+        }
         
-        /* SHAKE ANIMATION */
         @keyframes shake {
             0% { transform: translateX(0); }
             25% { transform: translateX(-10px); }
@@ -23,139 +58,293 @@
             75% { transform: translateX(-10px); }
             100% { transform: translateX(0); }
         }
-        .shake-effect { animation: shake 0.3s; border: 2px solid #ff4d4d; border-radius: 20px; }
 
-        /* UI Elements */
-        .polaroid { background: white; padding: 10px 10px 30px 10px; transform: rotate(-3deg); width: 140px; margin: 0 auto; color: black; box-shadow: 0 5px 10px rgba(0,0,0,0.3); }
-        .polaroid img { width: 100%; height: 140px; object-fit: cover; }
-        .keypad-container { padding: 15px; margin-top: 15px; background: rgba(0,0,0,0.4); border-radius: 20px; }
-        .keypad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-        .key { background: rgba(255,255,255,0.2); border-radius: 50%; width: 55px; height: 55px; display: flex; align-items: center; justify-content: center; cursor: pointer; border: 1px solid white; }
-        .gift { width: 80px; cursor: pointer; }
-        .slideshow-container { position: relative; width: 100%; height: 250px; margin-top: 20px; border-radius: 15px; overflow: hidden; border: 5px solid white; }
-        .slideshow-pic { width: 100%; height: 100%; object-fit: cover; position: absolute; top: 0; left: 0; opacity: 0; transition: opacity 1s; }
+        .shake-effect {
+            animation: shake 0.3s;
+            border: 2px solid #ff4d4d;
+            border-radius: 20px;
+        }
+
+        .polaroid {
+            background: white;
+            padding: 10px 10px 30px 10px;
+            transform: rotate(-3deg);
+            width: 160px;
+            margin: 0 auto;
+            color: black;
+            box-shadow: 0 5px 10px rgba(0,0,0,0.3);
+        }
+
+        .polaroid img {
+            width: 100%;
+            height: 160px;
+            object-fit: cover;
+        }
+
+        .keypad-container {
+            padding: 15px;
+            margin-top: 15px;
+            background: rgba(0,0,0,0.4);
+            border-radius: 20px;
+        }
+
+        .keypad {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+        }
+
+        .key {
+            background: rgba(255,255,255,0.2);
+            border-radius: 50%;
+            width: 70px;
+            height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            border: 1px solid white;
+            font-size: 18px;
+        }
+
+        .gift {
+            width: 90px;
+            cursor: pointer;
+        }
+
+        .slideshow-container {
+            position: relative;
+            width: 100%;
+            height: 250px;
+            margin-top: 20px;
+            border-radius: 15px;
+            overflow: hidden;
+            border: 5px solid white;
+        }
+
+        .slideshow-pic {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            position: absolute;
+            top: 0;
+            left: 0;
+            opacity: 0;
+            transition: opacity 1s;
+        }
+
         .slideshow-pic.active { opacity: 1; }
 
-        .letter { background: rgba(255, 253, 240, 0.95); color: #333; padding: 25px; border-radius: 15px; margin-top: 80px; text-align: center; box-shadow: 0 5px 15px rgba(0,0,0,0.3); font-style: italic; }
+        .letter {
+            background: rgba(255, 253, 240, 0.95);
+            color: #333;
+            padding: 25px;
+            border-radius: 15px;
+            margin-top: 80px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            font-style: italic;
+        }
 
-        button { background: white; color: #3d85c6; border: none; padding: 10px 20px; border-radius: 10px; cursor: pointer; font-weight: bold; margin-top: 15px; }
-        .pass-dots { font-size: 30px; letter-spacing: 15px; background: rgba(0,0,0,0.2); padding: 10px; border-radius: 15px; margin: 10px 0; min-height: 40px; }
+        button {
+            background: white;
+            color: #3d85c6;
+            border: none;
+            padding: 12px 22px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: bold;
+            margin-top: 15px;
+        }
+
+        .pass-dots {
+            font-size: 30px;
+            letter-spacing: 15px;
+            background: rgba(0,0,0,0.2);
+            padding: 10px;
+            border-radius: 15px;
+            margin: 10px 0;
+            min-height: 40px;
+        }
     </style>
 </head>
+
 <body>
 
-    <audio id="bgMusic"><source src="for.mpeg" type="audio/mpeg"></audio>
+<audio id="bgMusic"><source src="for.mpeg" type="audio/mpeg"></audio>
 
-    <div id="screen" class="phone-screen">
+<div id="screen" class="phone-screen">
         
-        <div id="slide1">
-            <div class="polaroid"><img src="couple.jpeg"></div>
-            <p>HINT~ my pasandida date </p>
-            <div id="passDisplay" class="pass-dots">____</div>
-            <div id="keypadArea" class="keypad-container">
-                <div class="keypad">
-                    <div class="key" onclick="press('1')">1</div><div class="key" onclick="press('2')">2</div><div class="key" onclick="press('3')">3</div>
-                    <div class="key" onclick="press('4')">4</div><div class="key" onclick="press('5')">5</div><div class="key" onclick="press('6')">6</div>
-                    <div class="key" onclick="press('7')">7</div><div class="key" onclick="press('8')">8</div><div class="key" onclick="press('9')">9</div>
-                    <div class="key" onclick="reset()">C</div><div class="key" onclick="press('0')">0</div><div class="key">#</div>
-                    <button style="grid-column: span 3;" onclick="check()">NEXT</button>
-                </div>
-            </div>
-        </div>
+<div id="slide1">
+    <div class="polaroid"><img src="couple.jpeg"></div>
+    <p>HINT ~ MY PASANDIDA DATE </p>
+    <div id="passDisplay" class="pass-dots">____</div>
 
-        <div id="slide2" class="hidden">
-            <h2 style="margin-top:50px;">pipoooooo 💕 ready for surprise?</h2>
-            <img src="bear-asking.gif" style="width:150px;">
-            <br>
-            <button onclick="go(9)">HU 😊</button>
-            <button style="background:#ff4d4d; color:white;" onclick="go(3)">NAA 😭💔</button>
-        </div>
+    <div id="keypadArea" class="keypad-container">
+        <div class="keypad">
+            <div class="key" onclick="press('1')">1</div>
+            <div class="key" onclick="press('2')">2</div>
+            <div class="key" onclick="press('3')">3</div>
+            <div class="key" onclick="press('4')">4</div>
+            <div class="key" onclick="press('5')">5</div>
+            <div class="key" onclick="press('6')">6</div>
+            <div class="key" onclick="press('7')">7</div>
+            <div class="key" onclick="press('8')">8</div>
+            <div class="key" onclick="press('9')">9</div>
+            <div class="key" onclick="reset()">C</div>
+            <div class="key" onclick="press('0')">0</div>
+            <div class="key">#</div>
 
-        <div id="slide9" class="hidden">
-            <h2>baby main aah raha hu aapke paas 🌹😜🤦‍♀️...</h2>
-            <video id="myVideo">
-                <source src="surprise-video.mp4" type="video/mp4">
-            </video>
+            <button style="grid-column: span 3;" onclick="check()">NEXT</button>
         </div>
-
-        <div id="slide10" class="hidden">
-            <div class="letter">
-                <p>1870 km huhh... far but not so far.. hope the distance ends soon 😭 bohot miss karta hu re 😭🤦‍♀️... chalo na shadhi karle 🥺🥺💝</p>
-            </div>
-            <button onclick="go(4)">challll pore tai jaaa 🤠🤭</button>
-        </div>
-
-        <div id="slide3" class="hidden">
-            <h1 style="color: #ff4d4d; margin-top:50px;">Beyadop boddo sahosh !💢💤😡</h1>
-            <img src="angry-bunny.gif" style="width:200px;">
-            <br>
-            <button onclick="go(2)">ABAR KOR 🥺🥺</button>
-        </div>
-
-        <div id="slide4" class="hidden">
-            <h2 style="margin-top:30px;">khule dekho ektu kosto kor 👀✨! 🎁</h2>
-            <div style="display: flex; justify-content: space-around; margin-top: 30px;">
-                <div onclick="go(5)"><img src="box.gif" class="gift"><br>HEHE 🤣</div>
-                <div onclick="openSlideshow()"><img src="box.gif" class="gift"><br>HAHA 😘</div>
-                <div onclick="go(7)"><img src="box.gif" class="gift"><br>HUHU 😁</div>
-            </div>
-            <button onclick="go(8)">khatammmmm 😣</button>
-        </div>
-
-        <div id="slide5" class="hidden"><h2>guttu amar onek chumu 😜💕💋! 🎂</h2><img src="cake.gif" style="width:200px;"><br><button onclick="go(4)">Back</button></div>
-        <div id="slide6" class="hidden"><h2>wanna make more memories with u🧿❤📸</h2><div class="slideshow-container"><img src="us1.jpeg" class="slideshow-pic active"><img src="us2.jpeg" class="slideshow-pic"><img src="us3.jpeg" class="slideshow-pic"></div><button onclick="closeSlideshow()">Back</button></div>
-        <div id="slide7" class="hidden">
-            <div class="letter">
-                <p>Happy Birthday sroto ❤🎈🧿💋🌹!</p>
-                <p>You're the best thing that ever happened to me. Even though we're far apart, you're always in my heart and 22*7 in my mind ...</p>
-                <p><strong>Be the bestest doctor bubuuu!</strong></p>
-                <p style="text-align:right;">- In every dimension,<br>Always Yours ❤️</p>
-            </div>
-            <button onclick="go(4)">Back</button>
-        </div>
-        <div id="slide8" class="hidden"><h2>Wait...eiiii BOU main tumhara asli gift hu c'mon unbox me 💋💦👅! 🎁</h2><img src="your-picture.jpeg" style="width:250px; border-radius: 20px; border: 5px solid white;"><h2 style="color: #ffeb3b;">I LOVE YOU! 🧿❤️  ~ your sour 🐷</h2></div>
-
     </div>
+</div>
 
-    <script>
-        let actualCode = "";
-        const correctCode = "3004";
-        let slideshowInterval;
-        const screen = document.getElementById('screen');
-        const video = document.getElementById('myVideo');
-        const music = document.getElementById('bgMusic');
+<div id="slide2" class="hidden">
+<h2 style="margin-top:50px;">pipoooooo 💕 ready for surprise?</h2>
+<img src="bear-asking.gif" style="width:150px;"><br>
+<button onclick="go(9)">HU 😊</button>
+<button style="background:#ff4d4d; color:white;" onclick="go(3)">NAA 😭💔</button>
+</div>
 
-        function press(n) { if(actualCode.length < 4) { actualCode += n; let stars = ""; for(let i=0; i < actualCode.length; i++) { stars += "*"; } document.getElementById('passDisplay').innerText = stars; } }
-        function reset() { actualCode = ""; document.getElementById('passDisplay').innerText = "____"; }
+<div id="slide9" class="hidden">
+<h2>baby main aah raha hu aapke paas 🌹😜🤦‍♀️...</h2>
+<video id="myVideo">
+<source src="surprise-video.mp4" type="video/mp4">
+</video>
+</div>
 
-        function check() {
-            if(actualCode === correctCode) { go(2); } 
-            else { document.getElementById('keypadArea').classList.add('shake-effect'); setTimeout(() => { document.getElementById('keypadArea').classList.remove('shake-effect'); reset(); }, 300); }
-        }
+<div id="slide10" class="hidden">
+<div class="letter">
+<p>1870 km huhh... far but not so far.. hope the distance ends soon 😭 bohot miss karta hu re 😭🤦‍♀️... chalo na shadhi karle 🥺🥺💝</p>
+</div>
+<button onclick="go(4)">challll pore tai jaaa 🤠🤭</button>
+</div>
 
-        // AUTO-FLOW AFTER VIDEO
-        video.onended = function() {
-            music.play(); // Start BGM
-            go(10); // Automatically move to Letter Slide
-        };
+<div id="slide3" class="hidden">
+<h1 style="color: #ff4d4d; margin-top:50px;">Beyadop boddo sahosh !💢💤😡</h1>
+<img src="angry-bunny.gif" style="width:200px;"><br>
+<button onclick="go(2)">ABAR KOR 🥺🥺</button>
+</div>
 
-        function go(s) {
-            // Apply Background Images
-            if (s === 5) screen.style.backgroundImage = "url('bg-box1.png')";
-            else if (s === 6) screen.style.backgroundImage = "url('bg-box2.png')";
-            else if (s === 7) screen.style.backgroundImage = "url('bg-box3.png')";
-            else if (s === 10) screen.style.backgroundImage = "url('bg-letter.png')"; // New letter bg
-            else screen.style.backgroundImage = "none";
+<div id="slide4" class="hidden">
+<h2 style="margin-top:30px;">khule dekho ektu kosto kor 👀✨! 🎁</h2>
+<div style="display: flex; justify-content: space-around; margin-top: 30px;">
+<div onclick="go(5)"><img src="box.gif" class="gift"><br>HEHE 🤣</div>
+<div onclick="openSlideshow()"><img src="box.gif" class="gift"><br>HAHA 😘</div>
+<div onclick="go(7)"><img src="box.gif" class="gift"><br>HUHU 😁</div>
+</div>
+<button onclick="go(8)">khatammmmm 😣</button>
+</div>
 
-            const slides = document.querySelectorAll('.phone-screen > div');
-            slides.forEach(div => div.classList.add('hidden'));
-            document.getElementById('slide'+s).classList.remove('hidden');
+<div id="slide5" class="hidden">
+<h2>guttu amar onek chumu 😜💕💋! 🎂</h2>
+<img src="cake.gif" style="width:200px;"><br>
+<button onclick="go(4)">Back</button>
+</div>
 
-            if(s === 9) { video.play(); } 
-        }
+<div id="slide6" class="hidden">
+<h2>wanna make more memories with u🧿❤📸</h2>
+<div class="slideshow-container">
+<img src="us1.jpeg" class="slideshow-pic active">
+<img src="us2.jpeg" class="slideshow-pic">
+<img src="us3.jpeg" class="slideshow-pic">
+</div>
+<button onclick="closeSlideshow()">Back</button>
+</div>
 
-        function openSlideshow() { go(6); let pics = document.querySelectorAll('.slideshow-pic'); let currentPic = 0; clearInterval(slideshowInterval); slideshowInterval = setInterval(() => { pics[currentPic].classList.remove('active'); currentPic = (currentPic + 1) % pics.length; pics[currentPic].classList.add('active'); }, 3000); }
-        function closeSlideshow() { clearInterval(slideshowInterval); go(4); }
-    </script>
+<div id="slide7" class="hidden">
+<div class="letter">
+<p>Happy Birthday sroto ❤🎈🧿💋🌹!</p>
+<p>You're the best thing that ever happened to me. Even though we're far apart, you're always in my heart and 22*7 in my mind ...</p>
+<p><strong>Be the bestest doctor bubuuu!</strong></p>
+<p style="text-align:right;">- In every dimension,<br>Always Yours ❤️</p>
+</div>
+<button onclick="go(4)">Back</button>
+</div>
+
+<div id="slide8" class="hidden">
+<h2>Wait...eiiii BOU main tumhara asli gift hu c'mon unbox me 💋💦👅! 🎁</h2>
+<img src="your-picture.jpeg" style="width:250px; border-radius: 20px; border: 5px solid white;">
+<h2 style="color: #ffeb3b;">I LOVE YOU! 🧿❤️  ~ your sour 🐷</h2>
+</div>
+
+</div>
+
+<script>
+let actualCode = "";
+const correctCode = "3004";
+let slideshowInterval;
+
+const video = document.getElementById('myVideo');
+const music = document.getElementById('bgMusic');
+const screen = document.getElementById('screen');
+
+function press(n) {
+if(actualCode.length < 4) {
+actualCode += n;
+let stars = "";
+for(let i=0;i<actualCode.length;i++) stars += "•";
+document.getElementById('passDisplay').innerText = stars;
+}
+}
+
+function reset() {
+actualCode = "";
+document.getElementById('passDisplay').innerText = "____";
+}
+
+function check() {
+if(actualCode === correctCode) {
+go(2);
+} else {
+document.getElementById('keypadArea').classList.add('shake-effect');
+setTimeout(()=>{
+document.getElementById('keypadArea').classList.remove('shake-effect');
+reset();
+},300);
+}
+}
+
+video.onended = function() {
+music.play();
+go(10);
+};
+
+function go(s) {
+
+    // 🔥 BACKGROUND LOGIC RESTORED
+    if (s === 5) screen.style.backgroundImage = "url('bg-box1.png')";
+    else if (s === 6) screen.style.backgroundImage = "url('bg-box2.png')";
+    else if (s === 7) screen.style.backgroundImage = "url('bg-box3.png')";
+    else if (s === 10) screen.style.backgroundImage = "url('bg-letter.png')";
+    else screen.style.backgroundImage = "none";
+
+    const slides = document.querySelectorAll('.phone-screen > div');
+    slides.forEach(div => div.classList.add('hidden'));
+
+    document.getElementById('slide'+s).classList.remove('hidden');
+
+    if(s===9) video.play();
+}
+
+function openSlideshow() {
+go(6);
+let pics = document.querySelectorAll('.slideshow-pic');
+let currentPic = 0;
+clearInterval(slideshowInterval);
+slideshowInterval = setInterval(()=>{
+pics[currentPic].classList.remove('active');
+currentPic = (currentPic+1)%pics.length;
+pics[currentPic].classList.add('active');
+},3000);
+}
+
+function closeSlideshow() {
+clearInterval(slideshowInterval);
+go(4);
+}
+</script>
+
 </body>
 </html>
